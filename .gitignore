@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+
+# Generated data and outputs (re-create them by running the scripts)
+data/processed/
+outputs/
+
+# Files the notebooks write next to themselves
+notebooks/*.pt
+notebooks/*.npz
+notebooks/*.csv
+notebooks/*.png
+notebooks/distilbert_sma/
+
+# Editors / OS
+.vscode/*
+!.vscode/settings.json
+.idea/
+.DS_Store
+Thumbs.db

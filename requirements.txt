@@ -1,0 +1,23 @@
+# Core
+numpy
+pandas
+scikit-learn
+matplotlib
+seaborn
+tqdm
+
+# Models
+torch                 # StablePFN, TabSRALinear, BiLSTM
+xgboost
+imbalanced-learn      # SMOTE
+
+# NLP / LLM (scripts/08_nlp_distilbert.py)
+transformers
+datasets
+accelerate            # required by transformers' Trainer
+
+# Notebooks in VS Code
+ipykernel
+
+# Optional: pre-trained tabular model used in scripts/05_iltm_xgboost.py
+# iltm

@@ -1,0 +1,8 @@
+"""Lets every script be run directly (VS Code "Run Python File" or
+`python scripts/<name>.py`) by putting the repository root on sys.path."""
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
