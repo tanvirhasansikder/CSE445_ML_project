@@ -1,13 +1,39 @@
-# Student Social Media Addiction: Dataset Inspection and EDA
+# Student Social Media Addiction Prediction
 
-**Course:** CSE445  
-**Contributor:** Md Sabbir Hossain Tamim
+**CSE445 · North South University · Fall 2026**  
+Md. Sabbir Hossain Tamim · Dataset preparation and analysis
 
-## Objective
+We estimated each student's self-reported `Addicted_Score` on a scale observed from 2 to 9. The survey measures current responses. Testing whether the model can predict future difficulties would require follow-up data.
 
-Explore the student social-media addiction dataset, assess its quality, and document patterns before preprocessing and model training.
+## Presentation guide
 
-This README describes the work completed in `notebooks/01_data_inspection.ipynb`. Model training and evaluation are handled separately by another team member.
+| Slide | What to show | Open on GitHub |
+| --- | --- | --- |
+| 5 · Survey checks | All 705 rows retained, 13 raw columns, no missing values or exact duplicate rows. Three unusual usage times were kept. | [Dataset inspection](notebooks/01_data_inspection.ipynb) |
+| 5 · Preprocessing | Sections 2, 4, 5 and 6 show the split, country means, platform indicators and final array shapes. | [Preprocessing](notebooks/02_data_preprocessing.ipynb) |
+| 6 · Input formats | Tabular models use 22 numeric inputs. The text branch uses sentences generated from survey answers and its own stratified split. | [Team preprocessing](https://github.com/tanvirhasansikder/CSE445_ML_project/blob/ca56dba51cd35fd55016de156e9dd10be1b051bb/src/preprocessing.py) · [Text templates](https://github.com/tanvirhasansikder/CSE445_ML_project/blob/ca56dba51cd35fd55016de156e9dd10be1b051bb/src/text_data.py) |
+| 8 · TabSRALinear | The team model weights each feature for each student. Its feature contributions plus bias reproduce the prediction. | [Model definition](https://github.com/tanvirhasansikder/CSE445_ML_project/blob/ca56dba51cd35fd55016de156e9dd10be1b051bb/src/models/tabsra.py#L27-L56) · [Training and reconstruction](https://github.com/tanvirhasansikder/CSE445_ML_project/blob/ca56dba51cd35fd55016de156e9dd10be1b051bb/scripts/03_train_tabsra.py#L77-L119) |
+| 10 · Evaluation | Compare regression in Table IV with classification at a score of 6 in Table VI. | [Team report](https://github.com/tanvirhasansikder/CSE445_ML_project/blob/ca56dba51cd35fd55016de156e9dd10be1b051bb/report/CSE445_Final_Report_Fall2026.pdf) · [Evaluation code](https://github.com/tanvirhasansikder/CSE445_ML_project/blob/ca56dba51cd35fd55016de156e9dd10be1b051bb/scripts/09_evaluate_all_models.py#L52-L62) |
+| 13 · Conclusions | Compare Random Forest on numeric data with BiLSTM on templated text. The two tasks use different targets. | [Conclusion and limitations](documentation/conclusion.md) |
+
+## From 13 columns to 22 features
+
+Removing `Student_ID` and setting aside the target leaves 11 predictors. Replacing the single platform field with 12 binary indicators gives **11 − 1 + 12 = 22 features**. The other categorical fields each occupy one column.
+
+The tabular split uses seed 42. Training has **493 rows**, validation has **71** and testing has **141**. We fit country means only on training scores. For 23 test records from countries absent in training, we used the training mean of 6.4523. A country represented once in training can reveal that row's own score. Out-of-fold encoding would reduce this risk.
+
+## Reading the TabSRALinear results
+
+The team's reported run used 32,429 parameters and stopped at epoch 207. Each result answers a different question.
+
+| Task | Test results |
+| --- | --- |
+| How close was the predicted score? | R² 0.9357 · MAE 0.2966 · MSE 0.1609 |
+| Was the score at least 6? | Accuracy 0.9787 · Precision 1.0000 · Recall 0.9659 · F1 0.9827 |
+
+The cutoff gave 85 true positives, 53 true negatives, three missed positives and no false positives. These counts follow from the reported metrics and the 88 positive cases in the 141-row test set. The reconstruction check compares the sum of contributions plus bias with the model output. It does not measure error against the student's actual score.
+
+The [guided breakpoint experiment](notebooks/03_ggpl_breakpoint_allocation.ipynb) is a separate five-feature follow-up. The TabSRALinear results above come from the team's attention model.
 
 ## Dataset
 
@@ -34,36 +60,17 @@ This README describes the work completed in `notebooks/01_data_inspection.ipynb`
 
 The dataset source, collection method, scoring definitions, and target construction still need to be documented from the original source. Observed score ranges should not be treated as documented scale limits.
 
-## Project Layout
+## Running the notebooks
 
-The notebook expects this layout:
+Open the repository root in a Jupyter environment using Python 3.10 or later. Install the dependencies in that environment.
 
-```text
-CSE445_ML_project/
-|-- data/
-|   `-- Students-Social-Media-Addiction-1.csv
-|-- notebooks/
-|   `-- 01_data_inspection.ipynb
-`-- README.md
+```bash
+python -m pip install numpy pandas matplotlib scikit-learn ipykernel
 ```
 
-## How to Run
+Use the [branch CSV](data/Students-Social-Media-Addiction-1.csv). Run each notebook from top to bottom. Notebook 02 writes `data/processed/sma10_processed.npz`. Notebook 03 reads the CSV independently. The team model links above point to the shared project revision used for the presentation.
 
-1. Open the repository folder in VS Code.
-2. Install Python and the VS Code Python and Jupyter extensions if needed.
-3. Install the required packages:
-
-   ```bash
-   python -m pip install pandas matplotlib ipykernel
-   ```
-
-4. Place the CSV in the `data` folder using the filename shown above.
-5. Open `notebooks/01_data_inspection.ipynb` and select the Python kernel containing these packages.
-6. Run all cells from top to bottom. The notebook resolves the dataset path when the working directory is the project root or its `notebooks` folder.
-
-Saved cell outputs may remain visible after restarting Python; rerun the loading cell to recreate `df` before continuing the analysis.
-
-## Completed Work
+## Dataset inspection
 
 1. Loaded the dataset and previewed sample records.
 2. Inspected column names, data types, and non-null counts.
@@ -134,6 +141,8 @@ Instagram, TikTok, and Facebook together represent **74.6%** of the sample, calc
 
 ### Correlations with Addiction Score
 
+These figures use all 705 records. Slide 11 uses the 493 training rows, which gives slightly different correlations.
+
 | Variable | Pearson correlation |
 | --- | ---: |
 | Mental health score | -0.945 |
@@ -162,9 +171,8 @@ These **3 records (0.43%)** were retained because statistical outliers are not n
 - Small and unequal country, platform, and academic groups limit comparisons.
 - Missing-value and duplicate checks do not establish that responses are accurate.
 - The source documentation should be checked to determine how the target was constructed and whether any predictors contributed to it. Strong correlations alone do not prove leakage.
-- The notebook creates an analysis copy in memory; it does **not** export a cleaned CSV or train models.
-- The modeling team should explicitly select its input file, apply consistent whitespace cleaning, exclude `Student_ID` from model inputs, and fit learned preprocessing within the training and cross-validation pipeline.
+- Notebook 01 keeps the analysis copy in memory. Notebook 02 handles training, validation and test preparation.
 
 ## Outputs
 
-The notebook contains inspection results, written findings, a score-distribution bar chart, a daily-usage histogram, a platform-count chart, a usage-versus-score scatter plot, a correlation heatmap, and six numerical boxplots.
+Notebook 01 contains inspection results, written findings, a score-distribution bar chart, a daily-usage histogram, a platform-count chart, a usage-versus-score scatter plot, a correlation heatmap, and six numerical boxplots.
