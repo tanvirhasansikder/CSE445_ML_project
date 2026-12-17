@@ -1,20 +1,35 @@
 # Student Social Media Addiction Prediction
 
-**CSE445 · North South University · Fall 2026**  
-Md. Sabbir Hossain Tamim · Dataset preparation and analysis
+**CSE445 · North South University**  
+Md. Sabbir Hossain Tamim · Survey data, preprocessing, TabSRALinear demonstration and conclusions
 
 We estimated each student's self-reported `Addicted_Score` on a scale observed from 2 to 9. The survey measures current responses. Testing whether the model can predict future difficulties would require follow-up data.
 
 ## Presentation guide
 
-| Slide | What to show | Open on GitHub |
+**Quick demo.** Open [notebook 02](notebooks/02_data_preprocessing.ipynb) at section 6 to see the input shapes. Then open [notebook 04](notebooks/04_tabsra_linear.ipynb) at sections 4 and 5 to compare scores and see how one prediction breaks down. Both notebooks include saved outputs.
+
+| Slide | Topic | Evidence |
 | --- | --- | --- |
-| 5 · Survey checks | All 705 rows retained, 13 raw columns, no missing values or exact duplicate rows. Three unusual usage times were kept. | [Dataset inspection](notebooks/01_data_inspection.ipynb) |
-| 5 · Preprocessing | Sections 2, 4, 5 and 6 show the split, country means, platform indicators and final array shapes. | [Preprocessing](notebooks/02_data_preprocessing.ipynb) |
-| 6 · Input formats | Tabular models use 22 numeric inputs. The text branch uses sentences generated from survey answers and its own stratified split. | [Team preprocessing](https://github.com/tanvirhasansikder/CSE445_ML_project/blob/ca56dba51cd35fd55016de156e9dd10be1b051bb/src/preprocessing.py) · [Text templates](https://github.com/tanvirhasansikder/CSE445_ML_project/blob/ca56dba51cd35fd55016de156e9dd10be1b051bb/src/text_data.py) |
-| 8 · TabSRALinear | The team model weights each feature for each student. Its feature contributions plus bias reproduce the prediction. | [Model definition](https://github.com/tanvirhasansikder/CSE445_ML_project/blob/ca56dba51cd35fd55016de156e9dd10be1b051bb/src/models/tabsra.py#L27-L56) · [Training and reconstruction](https://github.com/tanvirhasansikder/CSE445_ML_project/blob/ca56dba51cd35fd55016de156e9dd10be1b051bb/scripts/03_train_tabsra.py#L77-L119) |
-| 10 · Evaluation | Compare regression in Table IV with classification at a score of 6 in Table VI. | [Team report](https://github.com/tanvirhasansikder/CSE445_ML_project/blob/ca56dba51cd35fd55016de156e9dd10be1b051bb/report/CSE445_Final_Report_Fall2026.pdf) · [Evaluation code](https://github.com/tanvirhasansikder/CSE445_ML_project/blob/ca56dba51cd35fd55016de156e9dd10be1b051bb/scripts/09_evaluate_all_models.py#L52-L62) |
-| 13 · Conclusions | Compare Random Forest on numeric data with BiLSTM on templated text. The two tasks use different targets. | [Conclusion and limitations](documentation/conclusion.md) |
+| 1–2 | My contribution | Data checks, encoding, a walkthrough of the team model shared with Rukon, and the [conclusion](documentation/conclusion.md). |
+| 4 | Luo and Zhu (2023) | [Original paper, sections 2 and 3](https://www.atlantis-press.com/article/125988330.pdf). The authors report 467 participants and examine associations with daily use and fear of missing out. |
+| 5 | Survey and preprocessing | [Data checks and plots](notebooks/01_data_inspection.ipynb) · [Encoding and split](notebooks/02_data_preprocessing.ipynb) |
+| 6 | Two ways to represent the survey | [Numeric features](https://github.com/tanvirhasansikder/CSE445_ML_project/blob/ca56dba51cd35fd55016de156e9dd10be1b051bb/src/preprocessing.py) · [Text templates and stratified split](https://github.com/tanvirhasansikder/CSE445_ML_project/blob/ca56dba51cd35fd55016de156e9dd10be1b051bb/src/text_data.py) |
+| 8 | TabSRALinear, shared with Rukon | [Runnable demonstration](notebooks/04_tabsra_linear.ipynb) · [Team model](https://github.com/tanvirhasansikder/CSE445_ML_project/blob/ca56dba51cd35fd55016de156e9dd10be1b051bb/src/models/tabsra.py#L5-L57) · [Training code](https://github.com/tanvirhasansikder/CSE445_ML_project/blob/ca56dba51cd35fd55016de156e9dd10be1b051bb/scripts/03_train_tabsra.py#L77-L119) |
+| 10–11 | Supporting results | [Report, Tables IV and VI](https://github.com/tanvirhasansikder/CSE445_ML_project/blob/ca56dba51cd35fd55016de156e9dd10be1b051bb/report/CSE445_Final_Report_Fall2026.pdf) · [Team run and contributions](https://github.com/tanvirhasansikder/CSE445_ML_project/blob/ca56dba51cd35fd55016de156e9dd10be1b051bb/notebooks/02_stablepfn_and_baselines.ipynb) |
+| 13–14 | What the results support | [Conclusions and follow-up study](documentation/conclusion.md) |
+
+### Which data went into the reported results?
+
+The diagram on slide 5 shows 697 rows and 62 test records. The [team pipeline](https://github.com/tanvirhasansikder/CSE445_ML_project/blob/ca56dba51cd35fd55016de156e9dd10be1b051bb/src/preprocessing.py), report and executed notebook 02 use **705 records and 141 test cases**. The tabular results below use the latter split.
+
+| Check | Result in the final tabular run |
+| --- | --- |
+| Missing values and exact duplicate rows | Zero of each. No imputation or row removal was needed. |
+| Daily usage | Three values fell outside the IQR limits. We kept the original values. |
+| Input scales | The shared regression arrays keep the numeric variables in their original units. |
+| Categorical inputs | Binary codes for gender and academic impact, numeric codes for academic level and relationship status, training means for country and one indicator per platform. |
+| Split | Two random splits with seed 42 gave 493 training, 71 validation and 141 test records. The text task stratified by three score groups. |
 
 ## From 13 columns to 22 features
 
@@ -32,6 +47,12 @@ The team's reported run used 32,429 parameters and stopped at epoch 207. Each re
 | Was the score at least 6? | Accuracy 0.9787 · Precision 1.0000 · Recall 0.9659 · F1 0.9827 |
 
 The cutoff gave 85 true positives, 53 true negatives, three missed positives and no false positives. These counts follow from the reported metrics and the 88 positive cases in the 141-row test set. The reconstruction check compares the sum of contributions plus bias with the model output. It does not measure error against the student's actual score.
+
+### One prediction from a fresh run
+
+[Notebook 04](notebooks/04_tabsra_linear.ipynb) uses the team's two attention blocks and fixes the seed before constructing the model. The new CPU fit selected epoch 178 and stopped at 218. It reached R² 0.9421 and binary F1 0.9943. The slides refer to the original run above. Different model initializations can lead to different scores.
+
+On the first test row, the feature contributions total about 4.354 points. Adding the bias of 0.313 gives a prediction of about 4.67 for a recorded score of 5. Both values fall below 6. This is one example of a correct binary decision with a nonzero regression error.
 
 The [guided breakpoint experiment](notebooks/03_ggpl_breakpoint_allocation.ipynb) is a separate five-feature follow-up. The TabSRALinear results above come from the team's attention model.
 
@@ -65,10 +86,10 @@ The dataset source, collection method, scoring definitions, and target construct
 Open the repository root in a Jupyter environment using Python 3.10 or later. Install the dependencies in that environment.
 
 ```bash
-python -m pip install numpy pandas matplotlib scikit-learn ipykernel
+python -m pip install numpy pandas matplotlib scikit-learn ipykernel torch
 ```
 
-Use the [branch CSV](data/Students-Social-Media-Addiction-1.csv). Run each notebook from top to bottom. Notebook 02 writes `data/processed/sma10_processed.npz`. Notebook 03 reads the CSV independently. The team model links above point to the shared project revision used for the presentation.
+Use the [branch CSV](data/Students-Social-Media-Addiction-1.csv). Run each notebook from top to bottom. Notebook 02 writes `data/processed/sma10_processed.npz`. Run notebook 02 before notebook 04, which reads those arrays and trains on CPU. Notebook 03 reads the CSV independently and can be skipped for this demo. The team model links above point to the shared project revision used for the presentation.
 
 ## Dataset inspection
 
