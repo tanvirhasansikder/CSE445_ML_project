@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE445 | Sabbir's Individual Presentation</title>
+<style>
+:root{color-scheme:dark;--navy:#050816;--bg:#0c1427;--panel:#111e32;--line:#2b4155;--white:#f8fafc;--muted:#a9bbce;--green:#34d399;--blue:#38bdf8;--purple:#c084fc;--amber:#fbbf24}
+*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;background:var(--navy);color:var(--white);font-family:Inter,"Segoe UI",Arial,sans-serif;overflow:hidden}
+body{background:radial-gradient(ellipse at 8% 12%,#0c2f35 0,transparent 46%),radial-gradient(ellipse at 90% 92%,#1e1b3e 0,transparent 48%),#050816}
+button,a{font:inherit}button{cursor:pointer}a{color:var(--green);text-underline-offset:4px}
+.app{height:100%;display:grid;grid-template-rows:42px 1fr 60px;position:relative;gap:0}
+.chrome{display:flex;align-items:center;justify-content:space-between;padding:0 24px;gap:12px;font-size:13px;color:var(--muted)}
+.brand{font-weight:700;letter-spacing:.06em;color:var(--white);display:flex;gap:10px;align-items:center}.brand i{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 16px var(--green)}
+.stage{min-width:0;min-height:0;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:6px 12px}
+.canvas{position:absolute;width:1600px;height:900px;left:50%;top:50%;transform:translate(-50%,-50%) scale(var(--scale,0.7));transform-origin:center;isolation:isolate}
+.slide{width:1600px;height:900px;position:absolute;inset:0;background:radial-gradient(ellipse at 0 0,#143a39 0,transparent 55%),radial-gradient(ellipse at 100% 100%,#201e41 0,transparent 62%),linear-gradient(120deg,#0b1628,#10182b);border:1px solid #456070;border-radius:25px;overflow:hidden;padding:50px 72px 44px;display:none;flex-direction:column;box-shadow:0 18px 65px #0008;gap:26px}
+.slide.active{display:flex;animation:enter .24s ease-out}
+@keyframes enter{from{opacity:.4;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:700;letter-spacing:-.025em}h1{font-size:64px;line-height:1.07}h2{font-size:53px;line-height:1.09}h3{font-size:28px;line-height:1.2}p{font-size:25px;line-height:1.42;color:var(--muted)}
+.topline{display:flex;justify-content:space-between;align-items:center;color:var(--green);letter-spacing:.12em;text-transform:uppercase;font-weight:650;font-size:18px;gap:20px}.topline .time{letter-spacing:.03em;font-size:18px;color:#b6c6d5;text-transform:none}
+.titleblock{display:flex;flex-direction:column;gap:12px}.subtitle{color:#c3d1df;font-size:25px}
+.body{flex:1;min-height:0;display:flex;flex-direction:column;gap:23px}
+.footer{display:flex;justify-content:space-between;align-items:center;gap:20px;border-top:1px solid #34495b;padding-top:18px;color:#a4b7c9;font-size:17px;line-height:1.3}.footer a{color:#b7e6d7}.footer .page{flex-shrink:0;color:#cbd5e1;font-weight:650}
+.green{color:var(--green)}.blue{color:var(--blue)}.purple{color:var(--purple)}.amber{color:var(--amber)}
+.card{border-radius:20px;border:1px solid var(--line);background:linear-gradient(155deg,#13253bde,#111c30d9);padding:25px 28px;min-width:0}
+.panel-label{font-size:18px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:#a7b9cb}
+.small{font-size:19px;line-height:1.4;color:var(--muted)}
+.stat{font-size:57px;line-height:1.04;font-weight:750;letter-spacing:-.035em}
+.statname{font-size:22px;line-height:1.28;color:#bfcedb;margin-top:6px}
+.hero{display:grid;grid-template-columns:1.06fr 1fr;gap:48px;flex:1;align-items:center}
+.name{margin-top:24px;font-size:32px;color:var(--green);font-weight:700}.id{font-size:22px;color:#b3c3d3;margin-top:7px}
+.hero-left{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:16px}
+.hero-left .project{font-size:31px;line-height:1.27;color:#cfdae7;max-width:680px}
+.hero-left .line{width:82px;height:5px;background:var(--green);border-radius:6px;margin:6px 0 0}
+.work{display:flex;flex-direction:column;gap:14px}
+.work-row{display:grid;grid-template-columns:7px 1fr;gap:17px;background:linear-gradient(90deg,#122c35c9,#142034b5);border:1px solid #304e59;border-radius:15px;padding:17px 22px;min-width:0}
+.work-row i{border-radius:5px;background:var(--green)}.work-row b{font-size:26px;line-height:1.25;display:block}.work-row span{display:block;color:#b8c8d7;font-size:20px;margin-top:5px;line-height:1.3}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:26px;flex:1;min-height:0}
+.study{display:flex;flex-direction:column;gap:22px;padding:30px 32px}.study h3{font-size:36px}.study .method{display:flex;gap:13px;flex-wrap:wrap}.method span{padding:12px 15px;border:1px solid #356277;border-radius:9px;background:#1541506b;color:#d0f9ec;font-size:24px;font-weight:650}
+.list{display:flex;flex-direction:column;gap:12px}.list-item{display:flex;align-items:center;gap:14px;font-size:26px;color:#e0e8f1;line-height:1.31}.list-item i{width:9px;height:9px;flex-shrink:0;border-radius:50%;background:var(--green)}
+.findings{display:flex;flex-direction:column;justify-content:space-between;gap:22px}.findings h3{margin-bottom:12px}
+.relevance{background:linear-gradient(100deg,#133a35,#132d3d);padding:22px 28px;border:1px solid #31665d;border-radius:17px}.relevance h3{color:var(--green);margin-bottom:8px}.relevance p{font-size:24px;color:#deede7}
+.figures{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:17px}.figure{padding:20px 24px;border-radius:15px;background:#111f32d9;border:1px solid #31495a}.figure .stat{font-size:48px}.figure .statname{font-size:21px}
+.pipeline{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;position:relative}.step{background:#102439;border:1px solid #354d5f;border-radius:15px;padding:20px 23px;position:relative}.step:not(:last-child):after{content:"›";position:absolute;right:-22px;top:50%;transform:translateY(-55%);font-size:45px;color:var(--green);line-height:1}.step b{font-size:23px;display:block;color:var(--green);margin-bottom:8px}.step span{font-size:21px;line-height:1.3;color:#d8e6f3;display:block}
+.preprocess .body{gap:18px}.detail-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:22px;min-height:0;flex:1}.detail-grid .card{padding:20px 24px}.encoding{display:grid;grid-template-columns:172px 1fr;column-gap:12px;row-gap:9px;margin-top:12px;align-items:start}.encoding div{font-size:21px;line-height:1.28;color:#d2dfeb}.encoding b{font-size:21px;color:var(--green);line-height:1.28}
+.splittop{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:17px;gap:5px}.splittop .small{font-size:19px}
+.bar{display:flex;height:26px;border-radius:6px;overflow:hidden;margin:10px 0 17px}.bar span:nth-child(1){background:var(--green);width:70%}.bar span:nth-child(2){background:var(--amber);width:10%}.bar span:nth-child(3){background:var(--blue);width:20%}
+.legend{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.legend b{display:block;font-size:27px}.legend span{display:block;font-size:19px;line-height:1.25;color:#c0cdde;margin-top:3px}.quality{margin-top:17px;font-size:20px;color:#b9cbdc;line-height:1.35}.quality b{color:#e3f4ec}
+.model-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.model-metrics .card{padding:23px 26px}.model-metrics .stat{font-size:57px}
+.arch{flex:1;display:grid;grid-template-columns:1fr 1.12fr 1fr;gap:34px;align-items:stretch}.arch .node{border:1px solid #355165;background:#142237;border-radius:18px;position:relative;display:flex;flex-direction:column;gap:14px;justify-content:center;padding:24px}.arch .node:nth-child(2){background:linear-gradient(140deg,#153d3a,#142437);border-color:#3b7163}.arch .node:not(:last-child):after{content:"›";font-size:57px;color:var(--green);position:absolute;right:-30px;top:50%;transform:translateY(-55%)}.node p{font-size:22px;color:#c3d4e1}
+.formula{display:flex;gap:24px;justify-content:space-between;align-items:center;border-radius:18px;background:#112c32;border:1px solid #386358;padding:20px 26px}.formula h3{color:var(--green);font-size:26px}.formula p{font-size:23px;color:#e1f0e9}.formula .math{font-size:30px;white-space:nowrap;font-family:"Cambria Math","Times New Roman",serif;color:#e8fff1;letter-spacing:.02em}
+.results{display:grid;grid-template-columns:1fr 1fr;gap:22px}.result{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center}.result h3{font-size:34px;margin:8px 0 4px}.result p{font-size:21px;color:#b2c4d5}.result .stat{font-size:55px}.result .statname{font-size:20px}
+.conclusion-grid{display:grid;grid-template-columns:1.12fr 1fr;gap:22px;flex:1;min-height:0}.conclusion-grid .card{display:flex;flex-direction:column;gap:18px}.predictors{display:grid;grid-template-columns:1fr 1fr;gap:12px}.predictor{padding:18px 16px;border:1px solid #385361;border-left:5px solid var(--green);border-radius:10px;background:#172c3d;font-size:23px;font-weight:650;line-height:1.22}.future p{font-size:24px;color:#d4e1eb}
+.closebar{display:flex;justify-content:space-between;gap:24px;align-items:center;padding:19px 24px;border:1px solid #345c56;border-radius:14px;background:#112e32}.closebar strong{font-size:29px;color:var(--green);white-space:nowrap}.closebar p{font-size:20px;color:#c9d9dd}
+.nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 24px;gap:15px}
+.nav .left,.nav .right,.nav .center{display:flex;gap:9px;align-items:center}.nav .right{justify-content:flex-end}.nav button{border:1px solid #31485b;background:#112030;color:#e0e9ef;padding:9px 13px;border-radius:9px;font-size:14px;white-space:nowrap}.nav button:hover,.nav button:focus-visible{border-color:var(--green);color:var(--green)}.nav button:disabled{opacity:.38;cursor:default}.nav button.primary{background:#1a684e;border-color:#34d399;color:white}.count{font-variant-numeric:tabular-nums;font-size:15px;color:#d4e3ef;min-width:46px;text-align:center}.dots{display:flex;gap:6px}.dots button{height:10px;width:10px;border:0;padding:0;border-radius:100px;background:#385063}.dots button.active{background:var(--green);box-shadow:0 0 10px #34d39980;width:23px}
+.timer{font-size:13px;color:#aebfd0;min-width:98px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.progress{position:fixed;bottom:0;height:3px;background:var(--green);width:20%;transition:width .2s}
+.notes{position:absolute;z-index:5;right:18px;bottom:72px;width:min(465px,calc(100% - 36px));padding:23px;background:#102136f7;border:1px solid #3c665c;box-shadow:0 10px 55px #000b;border-radius:16px;display:none;max-height:calc(100% - 140px);overflow:auto}.notes.open{display:block}.notes h3{font-size:21px;color:var(--green);margin:0 0 12px}.notes p{font-size:17px;color:#e3edf1;line-height:1.55;white-space:pre-line}.notes .hint{font-size:13px;color:#a7bacd;margin-top:12px}.notes strong{display:block;font-size:14px;color:#a5baca;margin-bottom:10px}.notes button{float:right;background:transparent;border:0;color:#cbd5e1;font-size:17px}
+:fullscreen .app{grid-template-rows:1fr;gap:0}:fullscreen .chrome,:fullscreen .nav,:fullscreen .progress{display:none}:fullscreen .stage{padding:0}:fullscreen .notes{bottom:18px;max-height:calc(100% - 36px)}:fullscreen .slide{border-radius:0}
+@media(max-width:690px){.chrome{padding:0 10px;font-size:11px}.chrome>span{display:none}.nav{padding:0 10px;gap:6px;grid-template-columns:1fr auto 1fr}.nav button{padding:8px 9px;font-size:11px}.nav .left,.nav .right,.nav .center{gap:5px}.dots{display:none}.timer{display:none}.nav .keylabel{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{html,body{height:auto;overflow:visible;background:#050816!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.app{display:block;height:auto}.chrome,.nav,.progress,.notes{display:none!important}.stage{display:block;position:static;padding:0;overflow:visible}.canvas{position:static;transform:none;width:1600px;height:auto}.slide{display:flex!important;position:relative;inset:auto;page-break-after:always;border:0;box-shadow:none;border-radius:0}.slide:last-child{page-break-after:auto}@page{size:1600px 900px;margin:0}}
+</style>
+</head>
+<body>
+<main class="app">
+<header class="chrome"><div class="brand"><i></i>CSE445 / INDIVIDUAL PRESENTATION</div><span>North South University · Machine Learning Project</span></header>
+<div class="stage"><div class="canvas">
+<section class="slide active" data-time="10" data-title="Individual contribution">
+<div class="topline"><span>Individual contribution</span></div>
+<div class="hero body">
+<div class="hero-left"><h1>Social Media Addiction<br><span class="green">Prediction</span></h1>
+<p class="project">Among University Students</p><div class="line"></div>
+<div><div class="name">Md. Sabbir Hossain Tamim</div><div class="id">ID 2222037042 &nbsp; / &nbsp; CSE445</div></div>
+</div>
+<div class="work">
+<div class="work-row"><i></i><div><b>Dataset &amp; preprocessing</b><span>Data inspection, cleaning checks and feature encoding</span></div></div>
+<div class="work-row"><i style="background:var(--blue)"></i><div><b>Literature review</b><span>Paper reviews 1 and 5</span></div></div>
+<div class="work-row"><i style="background:var(--purple)"></i><div><b>Model exploration with Rukon</b><span>Guided breakpoint embeddings and TabSRALinear</span></div></div>
+<div class="work-row"><i style="background:var(--amber)"></i><div><b>Conclusion &amp; report editing</b><span>Writing the conclusion, grammar and equation formatting</span></div></div>
+</div>
+</div>
+<div class="footer"><span>Individual contribution table, CSE445 final report &nbsp; / &nbsp; <a href="https://github.com/tanvirhasansikder/CSE445_ML_project/tree/tamim-workings" target="_blank" rel="noopener">My GitHub branch</a></span><span class="page">01 / 05</span></div>
+</section>
+<section class="slide" data-time="15" data-title="Literature review">
+<div class="topline"><span>Related work</span></div>
+<div class="titleblock"><h2>Literature Review</h2><p class="subtitle">Luo &amp; Zhu (2023): factors associated with social media addiction among college students</p></div>
+<div class="body">
+<div class="split">
+<div class="card study"><div class="panel-label">Research approach</div><h3>Survey-based analysis</h3><p>Chinese college students' social media behaviour and psychological factors</p><div class="method"><span>Random Forest</span><span>Pearson correlation</span></div><p>Identify important factors and examine their association with addiction.</p></div>
+<div class="card findings"><div><h3>Key associated factors</h3><div class="list"><div class="list-item"><i></i>Daily social media use</div><div class="list-item"><i></i>Fear of missing out (FoMO)</div><div class="list-item"><i></i>Stress from feeling ignored online</div></div></div><div class="relevance"><h3>Relevance to our project</h3><p>Supports using behavioural factors such as daily usage and motivates tree-based models.</p></div></div>
+</div>
+</div>
+<div class="footer"><span>Source: Luo &amp; Zhu (2023), <a href="https://www.atlantis-press.com/article/125988330.pdf" target="_blank" rel="noopener">original study</a> &nbsp; / &nbsp; Final report, related work</span><span class="page">02 / 05</span></div>
+</section>
+<section class="slide preprocess" data-time="45" data-title="Dataset and preprocessing">
+<div class="topline"><span>Data engineering</span></div>
+<div class="titleblock"><h2>Dataset &amp; Preprocessing</h2></div>
+<div class="body">
+<div class="figures"><div class="figure"><div class="stat green">705</div><div class="statname">student records retained</div></div><div class="figure"><div class="stat blue">13</div><div class="statname">original columns</div></div><div class="figure"><div class="stat purple">22</div><div class="statname">encoded input features</div></div></div>
+<div class="pipeline"><div class="step"><b>01 Inspect data</b><span>Missing values,<br>duplicates, outliers</span></div><div class="step"><b>02 Separate target</b><span>Drop Student ID<br>Target: addiction score</span></div><div class="step"><b>03 Split dataset</b><span>Train, validation<br>and test</span></div><div class="step"><b>04 Encode features</b><span>Fit encoders on<br>training data only</span></div></div>
+<div class="detail-grid">
+<div class="card"><h3>Feature encoding</h3><div class="encoding"><b>Binary</b><div>Gender, academic impact</div><b>Ordinal</b><div>Academic level, relationship status</div><b>Target</b><div>Country (training-set mean score)</div><b>One-hot</b><div>Most-used platform (12 indicators)</div></div></div>
+<div class="card"><div class="splittop"><h3>Data split</h3><span class="small">Seed 42</span></div><div class="bar"><span></span><span></span><span></span></div><div class="legend"><div><b class="green">70%</b><span>Train<br>493 records</span></div><div><b class="amber">10%</b><span>Validation<br>71 records</span></div><div><b class="blue">20%</b><span>Test<br>141 records</span></div></div><div class="quality"><b>Quality checks:</b> 0 missing values, 0 exact duplicates, 3 plausible outliers retained.</div></div>
+</div>
+</div>
+<div class="footer"><span>Source: Final report, Sec. II-A–C &nbsp; / &nbsp; <a href="https://github.com/tanvirhasansikder/CSE445_ML_project/blob/tamim-workings/notebooks/02_data_preprocessing.ipynb" target="_blank" rel="noopener">Preprocessing notebook</a></span><span class="page">03 / 05</span></div>
+</section>
+<section class="slide" data-time="30" data-title="TabSRALinear">
+<div class="topline"><span>Deep tabular model</span></div>
+<div class="titleblock"><h2>TabSRALinear</h2><p class="subtitle">Self-Reinforcement Attention + linear prediction &nbsp; / &nbsp; Shared work with Rukon</p></div>
+<div class="body">
+<div class="model-metrics"><div class="card"><div class="stat blue">32,429</div><div class="statname">Trainable parameters</div></div><div class="card"><div class="stat green">0.9357</div><div class="statname">R² (regression)</div></div><div class="card"><div class="stat purple">0.9827</div><div class="statname">F1 (binary, score ≥ 6)</div></div></div>
+<div class="arch"><div class="node"><h3>22 input features</h3><p>Usage, sleep, mental health and other survey attributes</p></div><div class="node"><h3 class="green">Attention weights</h3><p>Learn a weight for each feature based on the student's full input</p></div><div class="node"><h3>Linear prediction</h3><p>Combine weighted features to estimate the addiction score</p></div></div>
+<div class="formula"><div><h3>Explainable by design</h3><p>Each feature has an exact additive contribution to the prediction.</p></div><div class="math">ŷ = Σ β<sub>j</sub> a<sub>j</sub>(x) x<sub>j</sub> + b</div></div>
+</div>
+<div class="footer"><span>Reported test results: final report, Tables IV &amp; VI &nbsp; / &nbsp; <a href="https://github.com/tanvirhasansikder/CSE445_ML_project/blob/tamim-workings/notebooks/04_tabsra_linear.ipynb" target="_blank" rel="noopener">TabSRALinear notebook</a></span><span class="page">04 / 05</span></div>
+</section>
+<section class="slide" data-time="20" data-title="Conclusion">
+<div class="topline"><span>Results &amp; future work</span></div>
+<div class="titleblock"><h2>Conclusion</h2><p class="subtitle">Best-performing models on the held-out test set</p></div>
+<div class="body">
+<div class="results"><div class="card result"><div><div class="panel-label">Tabular regression</div><h3>Random Forest</h3><p>Best regression result</p></div><div><div class="stat green">0.9888</div><div class="statname">R²</div></div></div><div class="card result"><div><div class="panel-label">Text classification</div><h3>BiLSTM</h3><p>Three-class templated text task</p></div><div><div class="stat purple">0.9937</div><div class="statname">Macro F1</div></div></div></div>
+<div class="conclusion-grid"><div class="card"><h3>Important predictors</h3><div class="predictors"><div class="predictor">Mental health</div><div class="predictor">Social media conflicts</div><div class="predictor">Daily usage</div><div class="predictor">Sleep duration</div></div></div><div class="card future"><h3>Future directions</h3><div class="list"><div class="list-item"><i></i>Larger, more diverse datasets across universities</div><div class="list-item"><i></i>Longitudinal validation before using predictions for early support</div></div></div></div>
+<div class="closebar"><p>High scores on this dataset need confirmation on independent, real-world student data.</p><strong>Thank you</strong></div>
+</div>
+<div class="footer"><span>Source: Final report, Results and Conclusion &nbsp; / &nbsp; <a href="https://github.com/tanvirhasansikder/CSE445_ML_project/blob/tamim-workings/documentation/conclusion.md" target="_blank" rel="noopener">Conclusion documentation</a></span><span class="page">05 / 05</span></div>
+</section>
+</div></div>
+<nav class="nav" aria-label="Presentation controls">
+<div class="left"><button id="prev" aria-label="Previous slide">← <span class="keylabel">Previous</span></button><button id="next" class="primary" aria-label="Next slide"><span class="keylabel">Next </span>→</button></div>
+<div class="center"><span class="count" id="count">1 / 5</span><div class="dots" id="dots"></div></div>
+<div class="right"><button id="notesBtn" aria-expanded="false">Notes (N)</button><button id="fullBtn">Present (F)</button></div>
+</nav>
+<div class="progress" id="progress"></div>
+<aside class="notes" id="notes" aria-label="Speaker notes"><button id="closeNotes" aria-label="Close notes">×</button><h3 id="ntitle"></h3><strong id="ntime"></strong><p id="ntext"></p><div class="hint">Hide notes before sharing your screen. Use ← / → or Space to advance. Press N to toggle notes.</div></aside>
+</main>
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+const scripts=[
+"My name is Sabbir. My main contributions were dataset analysis, preprocessing, literature review, guided breakpoint embeddings and writing the conclusion.",
+"I reviewed a paper by Luo and Zhu, where they used Random Forest to identify factors associated with social media addiction. Their findings helped us identify relevant features for our project. Now, let's look at our dataset.",
+"Our dataset contains 705 student records with 13 columns, including daily usage, sleep duration and mental health scores.\n\nFirst, I checked missing values, duplicates and outliers. Then, I removed the student ID and separated the addiction score as our target variable.\n\nWe split the data into 70% training, 10% validation and 20% testing.\n\nI then applied binary, ordinal, target and one-hot encoding to convert categorical data into numbers, fitting encoders only on training data. After preprocessing, we obtained 22 features. Now, let's see how a model uses these features.",
+"Rukon and I also explored TabSRALinear, a deep learning model that uses attention to assign importance to different features.\n\nThis model contains 32,429 trainable parameters and achieved an R-squared score of 0.9357 and an F1-score of 0.9827. Its main advantage is explainability, allowing us to understand how each feature contributes to a prediction.\n\nHaving explained this model, let me conclude our overall project.",
+"In conclusion, Random Forest achieved the best regression performance, while BiLSTM performed best for text classification.\n\nMental health, social media conflicts, sleep and daily usage were important predictors.\n\nIn the future, we plan to use larger and more diverse datasets to improve addiction prediction. Thank you."
+];
+const starts=[0,10,25,70,100];
+const $=id=>document.getElementById(id);
+let index=0;
+function clock(sec){return Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')}
+function fit(){let r=document.querySelector('.stage').getBoundingClientRect();document.querySelector('.canvas').style.setProperty('--scale',Math.max(.05,Math.min((r.width-24)/1600,(r.height-12)/900)));}
+function go(i){i=Math.max(0,Math.min(slides.length-1,i));index=i;slides.forEach((s,n)=>{s.classList.toggle('active',n===i);s.setAttribute('aria-hidden',n!==i)});[...$('dots').children].forEach((b,n)=>{b.classList.toggle('active',n===i);b.setAttribute('aria-current',n===i?'page':'false')});$('count').textContent=(i+1)+' / '+slides.length;$('prev').disabled=i===0;$('next').disabled=i===slides.length-1;$('progress').style.width=((i+1)/slides.length*100)+'%';$('ntitle').textContent=slides[i].dataset.title;$('ntime').textContent=clock(starts[i])+'–'+clock(starts[i]+Number(slides[i].dataset.time))+'  •  '+slides[i].dataset.time+' seconds';$('ntext').textContent=scripts[i];}
+slides.forEach((s,i)=>{let b=document.createElement('button');b.setAttribute('aria-label','Go to slide '+(i+1)+': '+s.dataset.title);b.addEventListener('click',()=>go(i));$('dots').append(b)})
+function toggleNotes(){let open=$('notes').classList.toggle('open');$('notesBtn').setAttribute('aria-expanded',open)}
+async function full(){try{if(!document.fullscreenElement){if($('notes').classList.contains('open'))toggleNotes();await document.documentElement.requestFullscreen()}else await document.exitFullscreen()}catch(e){console.warn('Fullscreen unavailable',e)}}
+$('prev').onclick=()=>go(index-1);$('next').onclick=()=>go(index+1);$('notesBtn').onclick=toggleNotes;$('closeNotes').onclick=toggleNotes;$('fullBtn').onclick=full;
+addEventListener('resize',fit);addEventListener('fullscreenchange',fit);document.addEventListener('keydown',e=>{if(e.target.matches('a,button')&&(e.key==='Enter'||e.key===' '))return;if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(index+1)}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(index-1)}else if(e.key==='Home'){e.preventDefault();go(0)}else if(e.key==='End'){e.preventDefault();go(4)}else if(e.key.toLowerCase()==='n'){toggleNotes()}else if(e.key.toLowerCase()==='f'){full()}else if(/^[1-5]$/.test(e.key)){go(+e.key-1)}});
+let x=0;document.querySelector('.stage').addEventListener('touchstart',e=>{x=e.changedTouches[0].clientX},{passive:true});document.querySelector('.stage').addEventListener('touchend',e=>{let d=e.changedTouches[0].clientX-x;if(Math.abs(d)>65)go(index+(d<0?1:-1))},{passive:true});
+fit();go(0);
+</script>
+</body>
+</html>
