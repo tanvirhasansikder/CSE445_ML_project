@@ -26,7 +26,7 @@ Regression, BiLSTM, DistilBERT, ELECTRA-small) that read each student as a sente
 
 All numbers are from the final report (141-record held-out test set, 70/10/20 split with seed 42).
 
-**Regression (Addicted_Score)**
+**Regression (Addicted_Score)*
 
 | Model | R² | MAE | MSE |
 |---|---|---|---|
